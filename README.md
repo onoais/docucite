@@ -58,8 +58,10 @@ src/docucite/
 
 ```bash
 cp .env.example .env          # fill in EMBEDDING_* and CHAT_* endpoints
-docker compose up --build    # postgres+pgvector, redis, api :8000, mcp :8100
+docker compose up --build    # postgres+pgvector, redis, api :8000, mcp :8100, ui :8501
 ```
+
+Open the demo UI at <http://localhost:8501> (see [Demo UI](#demo-ui)).
 
 Ingest the sample corpus and run the evaluation:
 
@@ -126,6 +128,34 @@ with your `.env` to reproduce them locally.
 
 For the HTTP transport set `MCP_TRANSPORT=http` and point the client at
 `http://localhost:8100/mcp`.
+
+## Demo UI
+
+A Streamlit UI (`ui/`, extra dependency group `demo`) sits on top of the REST API:
+
+- **Documents** - upload a PDF/DOCX/MD/TXT file and browse the ingested corpus
+- **Ask** - chat over your corpus with top-k / hybrid / rerank controls, verified citations
+  (the grounded span is highlighted inside each source snippet) and a retrieved-chunks panel
+- **Evaluation** - run the golden QA set across `baseline` / `hybrid` / `hybrid_rerank`
+  and compare Recall@5, MRR and nDCG@5 side by side
+
+```bash
+uv sync --all-groups                     # installs streamlit from the demo group
+uv run streamlit run ui/app.py           # UI at http://localhost:8501
+```
+
+The UI calls the API at `DOCUCITE_API_URL` (default `http://localhost:8000`) - start
+the API first (`docker compose up api postgres redis`) or set the URL in the sidebar.
+In Docker, `docker compose up --build` serves the UI at <http://localhost:8501>.
+
+Demo checklist (manual):
+
+1. Ingest `data/corpus/handbook.md` in **Documents** and confirm the row appears.
+2. Ask "How long is the refund window?" in **Ask** - the answer must carry a citation whose
+   snippet highlights the matching sentence, and the claims counter must be `1/1`.
+3. Ask something out of scope - the UI must show the abstention warning instead of an answer.
+4. Toggle **Rerank** and compare the retrieved chunk scores in the expander.
+5. Run one evaluation with two configurations and compare the bar charts.
 
 ## Design decisions
 
