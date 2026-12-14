@@ -33,7 +33,7 @@ class DocxParser:
             text = normalize_text(paragraph.text)
             if not text:
                 continue
-            style = paragraph.style.name if paragraph.style is not None else ""
+            style = (paragraph.style.name if paragraph.style is not None else "") or ""
             if style.startswith("Heading"):
                 section = text
             blocks.append(ParsedBlock(text=text, page=None, section_path=section))

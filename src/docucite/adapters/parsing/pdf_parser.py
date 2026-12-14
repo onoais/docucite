@@ -22,7 +22,7 @@ class PdfParser:
             raise ParseError(f"invalid PDF {source_name}: {exc}") from exc
 
         with pdf:
-            pages = [page.get_text("text") for page in pdf]
+            pages: list[str] = [str(page.get_text("text")) for page in pdf]
         pages = strip_repeated_lines(pages)
         blocks = tuple(
             ParsedBlock(text=normalize_text(text), page=index + 1, section_path="")
