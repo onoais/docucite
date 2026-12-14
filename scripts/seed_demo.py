@@ -25,6 +25,8 @@ async def main() -> None:  # pragma: no cover - needs live services
         if not file.is_file():
             continue
         mime = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
+        if mime == "application/octet-stream" and file.suffix.lower() in {".md", ".txt"}:
+            mime = "text/markdown" if file.suffix.lower() == ".md" else "text/plain"
         result = await dependencies.ingestion.ingest(
             file.read_bytes(), title=file.stem, source_name=file.name, mime=mime
         )
