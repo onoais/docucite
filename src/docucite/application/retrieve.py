@@ -10,10 +10,12 @@ from docucite.ports.repositories import ChunkRepository, Embedder
 def reciprocal_rank_fusion(
     rankings: list[list[RetrievedChunk]], *, k: int = 60
 ) -> list[RetrievedChunk]:
-    """Fuse ranked lists: score = sum over lists of 1 / (k + rank).
+    """Fuse ranked lists with Reciprocal Rank Fusion: score = sum of 1 / (k + rank).
 
-    Rank starts at 1. Chunks keep the best original score seen, for display only;
-    ordering is decided purely by the fused RRF score (deterministic tie-break on id).
+    Rank starts at 1. Ordering is decided purely by the fused RRF score with a
+    deterministic tie-break on chunk id. Each returned chunk keeps the best raw
+    similarity it had in any input list (useful for relevance thresholds), while
+    `rank` reflects the fused order.
     """
     if k <= 0:
         raise ValueError("k must be positive")
@@ -27,8 +29,8 @@ def reciprocal_rank_fusion(
                 best[key] = item
     ordered = sorted(fused.items(), key=lambda pair: (-pair[1], pair[0]))
     return [
-        RetrievedChunk(chunk=best[key].chunk, score=score, rank=index)
-        for index, (key, score) in enumerate(ordered, start=1)
+        RetrievedChunk(chunk=best[key].chunk, score=best[key].score, rank=index)
+        for index, (key, _fused_score) in enumerate(ordered, start=1)
     ]
 
 
