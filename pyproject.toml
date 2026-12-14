@@ -48,7 +48,7 @@ addopts = "-q"
 
 [tool.coverage.run]
 source = ["src/docucite"]
-omit = ["src/docucite/mcp_server/__main__.py", "src/docucite/cli.py"]
+omit = ["src/docucite/mcp_server/__main__.py", "src/docucite/cli.py", "src/docucite/api/asgi.py", "src/docucite/application/bootstrap.py", "src/docucite/mcp_server/bootstrap.py"]
 
 [tool.ruff]
 line-length = 100
@@ -59,6 +59,8 @@ select = ["E", "F", "I", "UP", "B", "ASYNC", "S"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S105", "S106"]
+"scripts/**" = ["ASYNC240"]
+"data/**" = ["E501"]
 
 [tool.pyright]
 include = ["src", "tests"]

@@ -3,6 +3,15 @@ from docucite.domain.errors import UnsupportedMimeType
 
 from .parser import DocumentParser
 
+_MIME_TYPES = {
+    "application/pdf",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "application/msword",
+    "text/plain",
+    "text/markdown",
+    "text/x-markdown",
+}
+
 
 class ParserRegistry:
     """Picks the first registered parser that supports a MIME type."""
@@ -18,10 +27,3 @@ class ParserRegistry:
 
     def supported(self) -> set[str]:
         return _MIME_TYPES if self._parsers else set()
-
-
-_MIME_TYPES = {
-    "application/pdf",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    "application/msword",
-}

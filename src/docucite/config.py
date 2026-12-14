@@ -31,6 +31,7 @@ class Settings(BaseSettings):
     retrieval_candidates: int = 30
     rrf_k: int = 60
     abstain_min_score: float = 0.25
+    enable_llm_rerank: bool = False
 
     # App
     api_port: int = 8000

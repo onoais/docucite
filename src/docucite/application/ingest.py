@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from docucite.adapters.parsing.registry import ParserRegistry
 from docucite.chunking.structure_aware import chunk_blocks
 from docucite.domain.entities import Chunk, Document, DocumentVersion
-from docucite.ports.repositories import DocumentRepository, Embedder
+from docucite.ports.repositories import DocumentRepository, Embedder, IngestionStore
 
 
 @dataclass(frozen=True, slots=True)
@@ -24,7 +24,7 @@ class IngestionService:
         registry: ParserRegistry,
         embedder: Embedder,
         documents: DocumentRepository,
-        repository: object,
+        repository: IngestionStore,
         *,
         target_tokens: int = 400,
         overlap_tokens: int = 50,
@@ -71,7 +71,7 @@ class IngestionService:
             for draft in drafts
         ]
         embeddings = await self._embedder.embed([chunk.content for chunk in chunks])
-        await self._repository.save(document, version, chunks, embeddings)  # type: ignore[attr-defined]
+        await self._repository.save(document, version, chunks, embeddings)
         return IngestResult(
             document_id=document_id, version_id=version_id, chunks=len(chunks), skipped=False
         )

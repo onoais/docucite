@@ -22,6 +22,7 @@ __all__ = [
     "Document",
     "DocumentVersion",
     "Embedder",
+    "IngestionStore",
     "LLMClient",
     "ParsedDocument",
     "RetrievedChunk",
@@ -46,19 +47,23 @@ class LLMClient(Protocol):
 
 
 class DocumentRepository(Protocol):
-    async def save(
-        self, document: Document, version: DocumentVersion, chunks: list[Chunk]
-    ) -> None: ...
-
-    async def find_by_id(
-        self, document_id: str
-    ) -> tuple[Document, list[DocumentVersion]] | None: ...
+    async def find_by_id(self, document_id: str) -> tuple[Document, list[DocumentVersion]] | None: ...
 
     async def list_all(self) -> list[Document]: ...
 
     async def find_version_by_hash(
         self, document_id: str, sha256: str
     ) -> DocumentVersion | None: ...
+
+
+class IngestionStore(Protocol):
+    async def save(
+        self,
+        document: Document,
+        version: DocumentVersion,
+        chunks: list[Chunk],
+        embeddings: list[list[float]],
+    ) -> None: ...
 
 
 class ChunkRepository(Protocol):
