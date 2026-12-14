@@ -78,6 +78,7 @@ def _row_to_retrieved(row: Any) -> RetrievedChunk:
         content=row["content"],
         token_count=row["token_count"],
         content_hash=row["content_hash"],
+        document_title=row["title"],
     )
     return RetrievedChunk(chunk=chunk, score=float(row["score"]))
 

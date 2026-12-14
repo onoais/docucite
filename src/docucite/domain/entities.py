@@ -51,6 +51,7 @@ class Chunk:
     token_count: int
     content_hash: str
     parent_text: str = ""
+    document_title: str = ""
 
 
 @dataclass(frozen=True, slots=True)

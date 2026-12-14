@@ -72,7 +72,7 @@ def verify_claims(raw: dict, retrieved: list[RetrievedChunk]) -> VerificationRes
                     cid,
                     Citation(
                         chunk_id=cid,
-                        document_title="",
+                        document_title=chunk.document_title,
                         page=chunk.page,
                         snippet=chunk.content[:280],
                     ),
