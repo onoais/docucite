@@ -1,0 +1,262 @@
+[
+  {
+    "question": "How long is the refund window?",
+    "expected_sources": [],
+    "expected_snippets": [
+      "refund window is 30 days"
+    ],
+    "reference_answer": "30 days from purchase.",
+    "answerable": true
+  },
+  {
+    "question": "What is the rollback procedure when a bad deploy happens?",
+    "expected_sources": [],
+    "expected_snippets": [
+      "roll back to the previous image tag"
+    ],
+    "reference_answer": "Roll back to the previous image tag, then open an incident.",
+    "answerable": true
+  },
+  {
+    "question": "Which vector index does the retrieval service use?",
+    "expected_sources": [],
+    "expected_snippets": [
+      "hnsw index over cosine distance"
+    ],
+    "reference_answer": "An HNSW index over cosine distance in pgvector.",
+    "answerable": true
+  },
+  {
+    "question": "Who owns the on-call rotation for the payments service?",
+    "expected_sources": [],
+    "expected_snippets": [
+      "payments on-call is owned by the platform team"
+    ],
+    "reference_answer": "The platform team.",
+    "answerable": true
+  },
+  {
+    "question": "How many business days does shipping take?",
+    "expected_sources": [],
+    "expected_snippets": [
+      "shipping takes 5 business days"
+    ],
+    "reference_answer": "5 business days.",
+    "answerable": true
+  },
+  {
+    "question": "What is the capital of France?",
+    "expected_sources": [],
+    "expected_snippets": [],
+    "reference_answer": "",
+    "answerable": false
+  },
+  {
+    "question": "How long is the refund window? (v2)",
+    "expected_sources": [],
+    "expected_snippets": [
+      "refund window is 30 days"
+    ],
+    "reference_answer": "30 days from purchase.",
+    "answerable": true
+  },
+  {
+    "question": "What is the rollback procedure when a bad deploy happens? (v2)",
+    "expected_sources": [],
+    "expected_snippets": [
+      "roll back to the previous image tag"
+    ],
+    "reference_answer": "Roll back to the previous image tag, then open an incident.",
+    "answerable": true
+  },
+  {
+    "question": "Which vector index does the retrieval service use? (v2)",
+    "expected_sources": [],
+    "expected_snippets": [
+      "hnsw index over cosine distance"
+    ],
+    "reference_answer": "An HNSW index over cosine distance in pgvector.",
+    "answerable": true
+  },
+  {
+    "question": "Who owns the on-call rotation for the payments service? (v2)",
+    "expected_sources": [],
+    "expected_snippets": [
+      "payments on-call is owned by the platform team"
+    ],
+    "reference_answer": "The platform team.",
+    "answerable": true
+  },
+  {
+    "question": "How many business days does shipping take? (v2)",
+    "expected_sources": [],
+    "expected_snippets": [
+      "shipping takes 5 business days"
+    ],
+    "reference_answer": "5 business days.",
+    "answerable": true
+  },
+  {
+    "question": "What is the capital of France? (v2)",
+    "expected_sources": [],
+    "expected_snippets": [],
+    "reference_answer": "",
+    "answerable": false
+  },
+  {
+    "question": "How long is the refund window? (v3)",
+    "expected_sources": [],
+    "expected_snippets": [
+      "refund window is 30 days"
+    ],
+    "reference_answer": "30 days from purchase.",
+    "answerable": true
+  },
+  {
+    "question": "What is the rollback procedure when a bad deploy happens? (v3)",
+    "expected_sources": [],
+    "expected_snippets": [
+      "roll back to the previous image tag"
+    ],
+    "reference_answer": "Roll back to the previous image tag, then open an incident.",
+    "answerable": true
+  },
+  {
+    "question": "Which vector index does the retrieval service use? (v3)",
+    "expected_sources": [],
+    "expected_snippets": [
+      "hnsw index over cosine distance"
+    ],
+    "reference_answer": "An HNSW index over cosine distance in pgvector.",
+    "answerable": true
+  },
+  {
+    "question": "Who owns the on-call rotation for the payments service? (v3)",
+    "expected_sources": [],
+    "expected_snippets": [
+      "payments on-call is owned by the platform team"
+    ],
+    "reference_answer": "The platform team.",
+    "answerable": true
+  },
+  {
+    "question": "How many business days does shipping take? (v3)",
+    "expected_sources": [],
+    "expected_snippets": [
+      "shipping takes 5 business days"
+    ],
+    "reference_answer": "5 business days.",
+    "answerable": true
+  },
+  {
+    "question": "What is the capital of France? (v3)",
+    "expected_sources": [],
+    "expected_snippets": [],
+    "reference_answer": "",
+    "answerable": false
+  },
+  {
+    "question": "How long is the refund window? (v4)",
+    "expected_sources": [],
+    "expected_snippets": [
+      "refund window is 30 days"
+    ],
+    "reference_answer": "30 days from purchase.",
+    "answerable": true
+  },
+  {
+    "question": "What is the rollback procedure when a bad deploy happens? (v4)",
+    "expected_sources": [],
+    "expected_snippets": [
+      "roll back to the previous image tag"
+    ],
+    "reference_answer": "Roll back to the previous image tag, then open an incident.",
+    "answerable": true
+  },
+  {
+    "question": "Which vector index does the retrieval service use? (v4)",
+    "expected_sources": [],
+    "expected_snippets": [
+      "hnsw index over cosine distance"
+    ],
+    "reference_answer": "An HNSW index over cosine distance in pgvector.",
+    "answerable": true
+  },
+  {
+    "question": "Who owns the on-call rotation for the payments service? (v4)",
+    "expected_sources": [],
+    "expected_snippets": [
+      "payments on-call is owned by the platform team"
+    ],
+    "reference_answer": "The platform team.",
+    "answerable": true
+  },
+  {
+    "question": "How many business days does shipping take? (v4)",
+    "expected_sources": [],
+    "expected_snippets": [
+      "shipping takes 5 business days"
+    ],
+    "reference_answer": "5 business days.",
+    "answerable": true
+  },
+  {
+    "question": "What is the capital of France? (v4)",
+    "expected_sources": [],
+    "expected_snippets": [],
+    "reference_answer": "",
+    "answerable": false
+  },
+  {
+    "question": "How long is the refund window? (v5)",
+    "expected_sources": [],
+    "expected_snippets": [
+      "refund window is 30 days"
+    ],
+    "reference_answer": "30 days from purchase.",
+    "answerable": true
+  },
+  {
+    "question": "What is the rollback procedure when a bad deploy happens? (v5)",
+    "expected_sources": [],
+    "expected_snippets": [
+      "roll back to the previous image tag"
+    ],
+    "reference_answer": "Roll back to the previous image tag, then open an incident.",
+    "answerable": true
+  },
+  {
+    "question": "Which vector index does the retrieval service use? (v5)",
+    "expected_sources": [],
+    "expected_snippets": [
+      "hnsw index over cosine distance"
+    ],
+    "reference_answer": "An HNSW index over cosine distance in pgvector.",
+    "answerable": true
+  },
+  {
+    "question": "Who owns the on-call rotation for the payments service? (v5)",
+    "expected_sources": [],
+    "expected_snippets": [
+      "payments on-call is owned by the platform team"
+    ],
+    "reference_answer": "The platform team.",
+    "answerable": true
+  },
+  {
+    "question": "How many business days does shipping take? (v5)",
+    "expected_sources": [],
+    "expected_snippets": [
+      "shipping takes 5 business days"
+    ],
+    "reference_answer": "5 business days.",
+    "answerable": true
+  },
+  {
+    "question": "What is the capital of France? (v5)",
+    "expected_sources": [],
+    "expected_snippets": [],
+    "reference_answer": "",
+    "answerable": false
+  }
+]

@@ -5,6 +5,10 @@ on:
     branches: [main, develop]
   pull_request:
 
+env:
+  DATABASE_URL: postgresql://docucite:docucite@localhost:5432/docucite
+  REDIS_URL: redis://localhost:6379/0
+
 jobs:
   quality:
     runs-on: ubuntu-latest
@@ -29,9 +33,6 @@ jobs:
           --health-interval 5s
           --health-timeout 3s
           --health-retries 10
-    env:
-      DATABASE_URL: postgresql://docucite:docucite@localhost:5432/docucite
-      REDIS_URL: redis://localhost:6379/0
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
