@@ -47,7 +47,9 @@ class LLMClient(Protocol):
 
 
 class DocumentRepository(Protocol):
-    async def find_by_id(self, document_id: str) -> tuple[Document, list[DocumentVersion]] | None: ...
+    async def find_by_id(
+        self, document_id: str
+    ) -> tuple[Document, list[DocumentVersion]] | None: ...
 
     async def list_all(self) -> list[Document]: ...
 
