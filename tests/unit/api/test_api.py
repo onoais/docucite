@@ -101,9 +101,20 @@ class _FakeEvaluator:
         return uuid.uuid4(), {"baseline": {"recall@5": 0.5}, "hybrid": {"recall@5": 0.7}}
 
 
-class _FakePostgres:
-    async def ping(self) -> None:
+class _FakeConnection:
+    async def __aenter__(self) -> "_FakeConnection":
+        return self
+
+    async def __aexit__(self, *exc_info: object) -> None:
         return None
+
+    async def fetchval(self, query: str) -> int:
+        return 1
+
+
+class _FakePool:
+    def acquire(self) -> _FakeConnection:
+        return _FakeConnection()
 
 
 class _FakeRedis:
@@ -119,7 +130,7 @@ class _Deps:
     answerer: AnswerService
     reranker: _FakeReranker
     evaluator: _FakeEvaluator
-    postgres: _FakePostgres
+    pool: _FakePool
     redis: _FakeRedis
 
 
@@ -143,7 +154,7 @@ def _deps() -> _Deps:
         answerer=AnswerService(_FakeLLM(), AnswerConfig(abstain_min_score=0.1)),
         reranker=_FakeReranker(),
         evaluator=_FakeEvaluator(),
-        postgres=_FakePostgres(),
+        pool=_FakePool(),
         redis=_FakeRedis(),
     )
 

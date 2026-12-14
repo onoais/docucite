@@ -33,7 +33,7 @@ def create_app() -> FastAPI:
     @app.get("/ready", response_model=None)
     async def ready(request: Request) -> Envelope[HealthResponse] | JSONResponse:
         dependencies = getattr(request.app.state, "dependencies", None)
-        postgres = await _ping(getattr(dependencies, "postgres", None))
+        postgres = await _ping_postgres(getattr(dependencies, "pool", None))
         redis = await _ping(getattr(dependencies, "redis", None))
         status = "ok" if postgres and redis else "degraded"
         body = HealthResponse(status=status, postgres=postgres, redis=redis)
@@ -141,6 +141,17 @@ async def _ping(resource: Any | None) -> bool:
         if hasattr(result, "__await__"):
             await result
         return bool(result)
+    except Exception:  # pragma: no cover - infrastructure failure
+        return False
+
+
+async def _ping_postgres(pool: Any | None) -> bool:
+    if pool is None:
+        return False
+    try:
+        async with pool.acquire() as connection:
+            await connection.fetchval("SELECT 1")
+        return True
     except Exception:  # pragma: no cover - infrastructure failure
         return False
 
