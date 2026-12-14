@@ -55,9 +55,14 @@ class TestRrf:
             ]
 
         first = reciprocal_rank_fusion(rankings(), k=60)
-        # Same fused score for A and B -> tie broken by id, independent of list order.
-        assert first[0].score == first[1].score
+        # Same fused RRF score for A and B -> tie broken by id, independent of list order.
         assert [str(r.chunk.id) for r in first] == [A, B]
+
+    def test_keeps_best_raw_score_for_thresholding(self) -> None:
+        list_a = [RetrievedChunk(_chunk(A), 0.2)]
+        list_b = [RetrievedChunk(_chunk(A), 0.9)]
+        fused = reciprocal_rank_fusion([list_a, list_b], k=60)
+        assert fused[0].score == 0.9
 
     def test_invalid_k(self) -> None:
         with pytest.raises(ValueError):
