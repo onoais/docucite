@@ -14,3 +14,5 @@ reports/
 dist/
 build/
 *.egg-info/
+.cursor/tmp/
+.cursor/mcp-artifacts/

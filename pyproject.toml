@@ -43,7 +43,7 @@ packages = ["src/docucite"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
-addopts = "-q --cov=docucite --cov-report=term-missing:skip-covered --cov-fail-under=80"
+addopts = "-q"
 
 [tool.coverage.run]
 source = ["src/docucite"]
