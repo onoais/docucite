@@ -63,5 +63,16 @@ services:
         condition: service_healthy
     command: ["python", "-m", "docucite.mcp_server"]
 
+  ui:
+    build:
+      context: .
+      target: demo
+    environment:
+      DOCUCITE_API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+
 volumes:
   pgdata:
